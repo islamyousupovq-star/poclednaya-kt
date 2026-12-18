@@ -1,0 +1,197 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Кофейня «Зерно»</title>
+  <style>
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body { font-family: Arial, sans-serif; color: #3b2a20; }
+
+    /* Меню сверху */
+    header {
+      position: fixed; top: 0; width: 100%;
+      background: rgba(59, 42, 32, 0.95);
+      display: flex; justify-content: space-between; align-items: center;
+      padding: 15px 40px; z-index: 10;
+    }
+    header .logo { color: #f5e6d3; font-size: 22px; font-weight: bold; }
+    header a { color: #f5e6d3; text-decoration: none; margin-left: 20px; }
+    header a:hover { color: #e0a96d; }
+
+    /* Каждый экран занимает всю высоту окна */
+    section {
+      min-height: 100vh;
+      padding: 100px 40px 60px;
+      display: flex; flex-direction: column;
+      justify-content: center; align-items: center;
+      text-align: center;
+    }
+    h1 { font-size: 56px; margin-bottom: 20px; }
+    h2 { font-size: 36px; margin-bottom: 30px; }
+    p { font-size: 18px; max-width: 600px; line-height: 1.6; }
+
+    /* Кнопка */
+    .btn {
+      display: inline-block; margin-top: 25px;
+      background: #e0a96d; color: #3b2a20;
+      padding: 14px 32px; border-radius: 30px;
+      text-decoration: none; font-weight: bold;
+      border: none; font-size: 16px; cursor: pointer;
+    }
+    .btn:hover { background: #f0bd85; }
+
+    /* Экран 1: баннер */
+    #home {
+      background: linear-gradient(rgba(59,42,32,0.7), rgba(59,42,32,0.7)),
+        url('https://images.unsplash.com/photo-1495474472287-4d71bcdd2085?w=1600') center/cover;
+      color: #fff;
+    }
+
+    /* Экран 2: о нас */
+    #about { background: #f5e6d3; }
+
+    /* Карточки */
+    .cards { display: flex; flex-wrap: wrap; gap: 25px; justify-content: center; }
+    .card {
+      background: #fff; width: 260px; padding: 25px;
+      border-radius: 15px; box-shadow: 0 4px 12px rgba(0,0,0,0.15);
+    }
+    .card .emoji { font-size: 50px; }
+    .card h3 { margin: 12px 0 8px; }
+    .card .price { color: #b5651d; font-weight: bold; margin-top: 10px; }
+
+    /* Экран 3: меню */
+    #menu { background: #fff8f0; }
+
+    /* Экран 4: преимущества */
+    #why { background: #3b2a20; color: #f5e6d3; }
+    #why .card { background: #5a4030; box-shadow: none; }
+
+    /* Экран 5: отзывы */
+    #reviews { background: #f5e6d3; }
+
+    /* Экран 6: контакты */
+    #contacts { background: #e0a96d; }
+    form { display: flex; flex-direction: column; gap: 12px; width: 320px; }
+    input, textarea { padding: 12px; border-radius: 10px; border: none; font-size: 16px; }
+
+    footer { background: #3b2a20; color: #f5e6d3; text-align: center; padding: 20px; }
+
+    /* Для телефонов */
+    @media (max-width: 600px) {
+      h1 { font-size: 36px; }
+      header { padding: 12px 15px; }
+      header a { margin-left: 10px; font-size: 14px; }
+    }
+  </style>
+</head>
+<body>
+
+  <header>
+    <div class="logo">☕ Зерно</div>
+    <nav>
+      <a href="#home">Главная</a>
+      <a href="#menu">Меню</a>
+      <a href="#why">Почему мы</a>
+      <a href="#reviews">Отзывы</a>
+      <a href="#contacts">Контакты</a>
+    </nav>
+  </header>
+
+  <!-- Экран 1 -->
+  <section id="home">
+    <h1>Кофейня «Зерно»</h1>
+    <p>Свежеобжаренный кофе и домашняя выпечка. Начни своё утро с аромата настоящего кофе!</p>
+    <a href="#menu" class="btn">Смотреть меню</a>
+  </section>
+
+  <!-- Экран 2 -->
+  <section id="about">
+    <h2>О нас</h2>
+    <p>Мы открылись в 2020 году и с тех пор варим кофе из лучших зёрен со всего мира. У нас уютная атмосфера, тёплые пледы и дружелюбные бариста.</p>
+  </section>
+
+  <!-- Экран 3 -->
+  <section id="menu">
+    <h2>Наше меню</h2>
+    <div class="cards">
+      <div class="card">
+        <div class="emoji">☕</div>
+        <h3>Капучино</h3>
+        <p>Нежная молочная пенка и насыщенный эспрессо.</p>
+        <div class="price">250 ₽</div>
+      </div>
+      <div class="card">
+        <div class="emoji">🥐</div>
+        <h3>Круассан</h3>
+        <p>Хрустящий, свежий, с маслом или шоколадом.</p>
+        <div class="price">180 ₽</div>
+      </div>
+      <div class="card">
+        <div class="emoji">🍰</div>
+        <h3>Чизкейк</h3>
+        <p>Классический Нью-Йорк с ягодным соусом.</p>
+        <div class="price">320 ₽</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Экран 4 -->
+  <section id="why">
+    <h2>Почему выбирают нас</h2>
+    <div class="cards">
+      <div class="card">
+        <div class="emoji">🌱</div>
+        <h3>Свежие зёрна</h3>
+        <p>Обжариваем каждую неделю.</p>
+      </div>
+      <div class="card">
+        <div class="emoji">🏡</div>
+        <h3>Уют</h3>
+        <p>Мягкие диваны и тихая музыка.</p>
+      </div>
+      <div class="card">
+        <div class="emoji">📶</div>
+        <h3>Wi-Fi</h3>
+        <p>Удобно работать и учиться.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- Экран 5 -->
+  <section id="reviews">
+    <h2>Отзывы гостей</h2>
+    <div class="cards">
+      <div class="card">
+        <p>«Лучший капучино в городе!»</p>
+        <div class="price">— Анна</div>
+      </div>
+      <div class="card">
+        <p>«Очень уютно, прихожу каждый день.»</p>
+        <div class="price">— Игорь</div>
+      </div>
+      <div class="card">
+        <p>«Вкусные десерты и добрый персонал.»</p>
+        <div class="price">— Мария</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Экран 6 -->
+  <section id="contacts">
+    <h2>Забронировать столик</h2>
+    <form onsubmit="alert('Спасибо! Мы скоро свяжемся с вами.'); return false;">
+      <input type="text" placeholder="Ваше имя" required>
+      <input type="tel" placeholder="Телефон" required>
+      <textarea placeholder="Комментарий"></textarea>
+      <button class="btn" type="submit">Отправить</button>
+    </form>
+    <p style="margin-top:25px">📍 г. Москва, ул. Кофейная, 5 &nbsp; | &nbsp; 🕗 ежедневно 8:00–22:00</p>
+  </section>
+
+  <footer>© 2026 Кофейня «Зерно». Все права защищены.</footer>
+
+</body>
+</html>
